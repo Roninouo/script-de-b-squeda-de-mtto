@@ -1,143 +1,299 @@
-# Buscador automático de ofertas de trabajo de Mantenimiento en México
+# 🔍 Buscador Automático de Ofertas de Trabajo
 
-## 🎯 Objetivo
-Script portable en Python 3.11+ que automatiza la búsqueda diaria de vacantes relacionadas con mantenimiento/facilities en portales populares mexicanos, filtra por salario, deduplica resultados y envía un resumen por correo Gmail.
+Sistema automatizado para búsqueda de vacantes de Mantenimiento/Facilities en México, con interfaz web visual, dashboard de analítica y notificaciones por email.
 
-## 🧱 Estructura del proyecto
-```
-script de búsqueda de mtto/
-├── config/
-│   ├── default_config.yaml
-│   └── templates/
-│       └── correo_basico.html
-├── data/
-├── exports/
-├── logs/
-├── src/
-│   ├── cli.py
-│   ├── core/
-│   │   ├── aggregator.py
-│   │   ├── filters.py
-│   │   ├── models.py
-│   │   ├── persistence.py
-│   │   ├── scheduler.py
-│   │   └── service.py
-│   ├── connectors/
-│   │   ├── base.py
-│   │   ├── bumeran.py
-│   │   ├── computrabajo.py
-│   │   ├── indeed.py
-│   │   ├── jobrapido.py
-│   │   ├── linkedin.py
-│   │   └── occ.py
-│   └── utils/
-│       ├── config.py
-│       ├── emailer.py
-│       ├── gemini_client.py
-│       └── logger.py
-├── tasks/
-│   └── task_scheduler_plantilla.xml
-├── tests/
-│   └── test_filters.py
-├── .env.example
-├── PLAN_PROYECTO_BUSQUEDA_EMPLEO.md
-├── requirements.txt
-└── run.py
+## ✨ Características
+
+- **🤖 Scraping automatizado** de 7 portales de empleo (Indeed, Computrabajo, OCC, Bumeran, Jobrapido, Empleo.gob.mx, Glassdoor)
+- **🖥️ Interfaz web Angular** para visualización y gestión intuitiva
+- **📊 Dashboard Streamlit** para análisis de tendencias y métricas
+- **📧 Notificaciones por email** con ofertas nuevas
+- **🔒 Autenticación por PIN** para uso local seguro
+- **💾 Persistencia en SQLite** con almacenamiento de HTML raw para reparseo
+- **📈 Sistema de métricas** de rendimiento por conector
+
+## 📦 Requisitos
+
+- Python 3.11+
+- Node.js 18+ (solo para desarrollo del frontend)
+- Chrome/Chromium (para Playwright)
+
+## 🚀 Instalación Rápida
+
+### 1. Clonar e instalar dependencias Python
+
+```bash
+# Crear entorno virtual
+python -m venv venv
+
+# Activar entorno (Windows)
+.\venv\Scripts\activate
+
+# Activar entorno (Linux/Mac)
+source venv/bin/activate
+
+# Instalar dependencias
+pip install -r requirements.txt
+
+# Instalar Playwright browsers
+playwright install chromium
 ```
 
-## ⚙️ Instalación
-1. Clona o copia el proyecto.
-2. Crea y activa un entorno virtual (recomendado):
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\Activate.ps1
-   ```
-3. Instala dependencias:
-   ```powershell
-   pip install -r requirements.txt
-   ```
-4. Contenido de `.env` y completa tus credenciales:
-   - `GMAIL_USERNAME`: correo Gmail que envía.
-   - `GMAIL_APP_PASSWORD`: contraseña de aplicación (no la personal).
-   - `GMAIL_RECIPIENT`: destinatario.
-   - `GEMINI_API_KEY`: clave para Gemini Pro 2.5 (opcional si quieres LinkedIn vía LLM).
-   - `TIMEZONE`: `America/Mexico_City` por defecto.
+### 2. Configurar variables de entorno
 
-## 🛠 Configuración
-El archivo `config/default_config.yaml` define palabras clave, plataformas activas, salario mínimo, persistencia y notificaciones.
+Crea un archivo `.env` en la raíz del proyecto:
 
-Claves relevantes:
-- `plataformas_activas`: puedes activar/desactivar conectores (`indeed`, `computrabajo`, `occ`, `bumeran`, `jobrapido`, `linkedin`).
-- `salario_minimo`: 40000 MXN por defecto.
-- `persistencia`: guarda en SQLite (`data/ofertas.db`) y exporta CSV (`exports/ofertas_mantenimiento.csv`).
-- `notificaciones.enviar_correo`: activa/desactiva envío por Gmail.
-- `scheduler`: hora, minuto y zona horaria para ejecución diaria.
+```env
+# Credenciales Gmail para notificaciones
+GMAIL_USERNAME=tu_correo@gmail.com
+GMAIL_APP_PASSWORD=tu_contraseña_de_aplicacion
+GMAIL_RECIPIENT=destinatario@gmail.com
 
-## ▶️ Uso rápido
-Ejecuta desde la raíz con el entorno virtual activo:
+# PIN para la interfaz web (opcional, default: 1234)
+APP_PIN=tu_pin_seguro
 
-```powershell
+# Nivel de logging (opcional)
+LOG_LEVEL=INFO
+```
+
+### 3. Instalar frontend Angular (opcional, para desarrollo)
+
+```bash
+cd frontend
+npm install
+cd ..
+```
+
+## 📖 Guía de Uso
+
+### Interfaz de Línea de Comandos (CLI)
+
+```bash
+# Ver comandos disponibles
+python run.py --help
+
+# Ejecutar búsqueda inmediata
 python run.py buscar
-```
 
-### Opciones clave
-- `--ruta-config`: ruta alternativa al YAML.
-- `--enviar-correo / --no-enviar-correo`: fuerza envío o lo desactiva temporalmente.
+# Ejecutar búsqueda sin enviar correo
+python run.py buscar --no-enviar-correo
 
-### Programar ejecución continua
-```powershell
+# Iniciar búsqueda programada (diaria a las 10:00)
 python run.py programar
-```
-Mantén la terminal abierta. El scheduler usa la zona horaria de la configuración y envía el correo aun si no hay nuevas ofertas.
 
-### Enviar correo manual
-```powershell
-python run.py enviar-correo
-```
-Genera una nueva búsqueda y manda correo inmediatamente.
+# Verificar estado de conectores
+python run.py health-check
 
-## 📝 Programación en Windows Task Scheduler
-1. Duplica `tasks\task_scheduler_plantilla.xml` y reemplaza:
-   - `${SCRIPT_PATH}` por la ruta ABS del script PowerShell preparado (ej. `C:\ruta\run_daily.ps1`).
-   - `${PROJECT_DIR}` por la carpeta del proyecto.
-2. Crea `run_daily.ps1` con contenido similar:
-   ```powershell
-   $env:PYTHONPATH = "C:\ruta\al\proyecto"
-   $venv = "C:\ruta\al\proyecto\.venv\Scripts\Activate.ps1"
-   . $venv
-   python run.py buscar
+# Ver métricas de rendimiento
+python run.py metricas
+
+# Iniciar servidor web con interfaz Angular
+python run.py servidor
+
+# Servidor con auto-recarga (desarrollo)
+python run.py servidor --reload
+```
+
+### Interfaz Web (Angular + FastAPI)
+
+1. **Iniciar el servidor:**
+   ```bash
+   python run.py servidor
    ```
-3. Abre el Programador de tareas → Importar tarea → selecciona el XML editado → ajusta credenciales si lo requiere.
-4. Asegúrate de que la trigger esté fijada a las 10:00 AM hora centro.
 
-## 📦 Persistencia y exportes
-- SQLite: `data/ofertas.db` se crea automáticamente.
-- CSV: se actualiza cada ejecución en `exports/ofertas_mantenimiento.csv`.
-- Logs: `logs/busqueda_mantenimiento.log` con rotación automática.
+2. **Abrir en el navegador:**
+   - Interfaz web: http://localhost:8000
+   - API docs (Swagger): http://localhost:8000/api/docs
+   - API docs (ReDoc): http://localhost:8000/api/redoc
 
-## 🔐 Envío de correo
-- Usa SMTP de Gmail (puerto 587, STARTTLS).
-- Requiere contraseña de aplicación (configuración de seguridad de Google).
-- Si no hay ofertas nuevas, se envía un correo con el mensaje solicitado.
+3. **Autenticación:**
+   - PIN por defecto: `1234`
+   - Cambiar con variable de entorno `APP_PIN`
 
-## 🤖 Conector LinkedIn vía Gemini
-- Actívalo sólo si proporcionas `GEMINI_API_KEY`.
-- Usa `google-generativeai` para pedir enlaces a LinkedIn. Se recomienda monitorear costos y términos de uso.
+4. **Funciones disponibles:**
+   - 📋 **Ofertas**: Lista paginada con filtros por fuente, ubicación, salario
+   - 🔍 **Búsqueda manual**: Ejecutar búsqueda desde la interfaz
+   - ❤️ **Health Check**: Ver estado de cada conector
+   - ⚙️ **Configuración**: Ver configuración actual y estadísticas
 
-## 🧪 Pruebas
-Ejecuta tests:
-```powershell
-pytest
+### Dashboard de Analítica (Streamlit)
+
+```bash
+# Iniciar dashboard
+streamlit run dashboard.py
 ```
 
-## 🌐 Portabilidad
-- 100% Python, dependencias gestionadas en `requirements.txt`.
-- Configuración por YAML + `.env` → fácil de migrar a otro equipo.
-- Scheduler embebido (`python run.py programar`) y plantilla XML para Programador de tareas.
-- Logs, datos y exports en carpetas dedicadas, fáciles de respaldar.
+Abre http://localhost:8501 para ver:
+- 📈 Ofertas por día
+- 🥧 Distribución por fuente
+- 💰 Histograma de salarios
+- 📍 Top ubicaciones
+- ⚡ Métricas de rendimiento de conectores
 
-## 🚀 Próximos pasos sugeridos
-- Añadir más conectores (Empleo.gob.mx, Glassdoor, etc.).
-- Analítica en dashboard ligero (Streamlit ó Power BI con CSV).
-- Alertas incrementales (solo novedades respecto a la última ejecución).
-- Manejo más robusto de scraping cuando las páginas cambian su estructura.
+**Nota:** El dashboard se actualiza manualmente con F5 (sin auto-refresh).
+
+## ⚙️ Configuración
+
+Edita `config/default_config.yaml`:
+
+```yaml
+# Palabras clave para buscar
+palabras_clave_incluir:
+  - mantenimiento
+  - facilities manager
+  - servicios generales
+
+# Filtros
+salario_minimo: 40000
+moneda: MXN
+ubicaciones:
+  - mexico
+
+# Portales activos
+plataformas_activas:
+  - indeed
+  - computrabajo
+  - occ
+  - bumeran
+  - jobrapido
+  - empleo_gob_mx
+  # - glassdoor  # Descomenta para habilitar
+
+# Horario de búsqueda automática
+frecuencia_diaria:
+  hora: 10
+  minuto: 0
+  timezone: America/Mexico_City
+```
+
+## 🗂️ Estructura del Proyecto
+
+```
+├── config/                 # Archivos de configuración
+│   ├── default_config.yaml
+│   └── templates/          # Plantillas de email
+├── data/                   # Base de datos SQLite
+├── exports/                # Exportaciones CSV
+├── logs/                   # Logs y snapshots HTML
+├── frontend/               # Aplicación Angular
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── pages/      # Componentes de páginas
+│   │   │   ├── services/   # Servicios HTTP
+│   │   │   └── guards/     # Guards de autenticación
+│   │   └── styles.scss     # Estilos globales
+│   └── package.json
+├── src/
+│   ├── api/                # API REST FastAPI
+│   │   ├── main.py         # App principal
+│   │   ├── auth.py         # Autenticación PIN
+│   │   ├── schemas.py      # Modelos Pydantic
+│   │   └── routers/        # Endpoints
+│   ├── cli.py              # Interfaz de comandos
+│   ├── connectors/         # Scrapers por portal
+│   │   ├── base.py         # Clase base HTTP
+│   │   ├── browser_base.py # Clase base Playwright
+│   │   ├── indeed.py
+│   │   ├── computrabajo.py
+│   │   ├── occ.py
+│   │   ├── bumeran.py
+│   │   ├── jobrapido.py
+│   │   ├── empleo_gob_mx.py
+│   │   └── glassdoor.py
+│   ├── core/               # Lógica de negocio
+│   │   ├── aggregator.py   # Orquestador de búsqueda
+│   │   ├── filters.py      # Filtros de ofertas
+│   │   ├── health.py       # Health checks
+│   │   ├── metrics.py      # Sistema de métricas
+│   │   ├── models.py       # Modelo JobOffer
+│   │   ├── persistence.py  # SQLite + CSV
+│   │   ├── scheduler.py    # Programador
+│   │   └── service.py      # Servicio principal
+│   └── utils/              # Utilidades
+├── tests/                  # Tests unitarios
+├── dashboard.py            # Dashboard Streamlit
+├── run.py                  # Entry point
+└── requirements.txt
+```
+
+## 🔌 API REST
+
+### Endpoints principales
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| POST | `/api/auth/login` | Autenticación con PIN |
+| GET | `/api/ofertas` | Listar ofertas (paginado) |
+| GET | `/api/ofertas/{id}` | Detalle de oferta |
+| POST | `/api/busqueda/ejecutar` | Iniciar búsqueda (async) |
+| GET | `/api/health` | Estado de conectores |
+| GET | `/api/stats` | Estadísticas generales |
+| GET | `/api/stats/config` | Configuración actual |
+
+### Autenticación
+
+```bash
+# Obtener token
+curl -X POST http://localhost:8000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"pin": "1234"}'
+
+# Usar token
+curl http://localhost:8000/api/ofertas \
+  -H "Authorization: Bearer <token>"
+```
+
+## 📊 Métricas y Monitoreo
+
+El sistema registra métricas de cada ejecución de scraping:
+
+- **Tasa de éxito** por conector
+- **Tiempo de respuesta** promedio
+- **Ofertas encontradas** vs filtradas
+- **Errores** por conector
+
+Ver métricas:
+```bash
+python run.py metricas
+```
+
+## 🛠️ Desarrollo
+
+### Compilar frontend para producción
+
+```bash
+cd frontend
+npm run build:prod
+cd ..
+```
+
+Los archivos compilados se sirven automáticamente desde FastAPI.
+
+### Ejecutar tests
+
+```bash
+pytest tests/ -v
+```
+
+### Agregar nuevo conector
+
+1. Crear archivo en `src/connectors/nuevo_portal.py`
+2. Heredar de `BaseConnector` o `BrowserConnector`
+3. Implementar método `buscar(config) -> Iterable[JobOffer]`
+4. Agregar a `plataformas_activas` en config
+
+## ⚠️ Notas Importantes
+
+- **Glassdoor** tiene protecciones anti-bot agresivas; puede fallar frecuentemente
+- Los conectores guardan **HTML raw** para permitir reparseo si cambian selectores
+- El **PIN por defecto es 1234** - cámbialo en producción con `APP_PIN`
+- El dashboard Streamlit corre en **puerto separado** (8501)
+
+## 📝 Licencia
+
+Este proyecto es de uso personal/educativo. Los portales de empleo tienen sus propios términos de servicio.
+
+---
+
+**Versión:** 2.0.0  
+**Última actualización:** Enero 2026

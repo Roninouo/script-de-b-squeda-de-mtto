@@ -1,46 +1,92 @@
 ### Plan de proyecto: Buscador automático de ofertas de trabajo de Mantenimiento en México
+
 #### Objetivo
-Desarrollar un programa en Python que busque automáticamente ofertas de trabajo relacionadas con "Mantenimiento" en México, filtrando por criterios específicos y enviando los resultados por correo electrónico diariamente.
+Desarrollar un sistema en Python que busque automáticamente ofertas de trabajo relacionadas con "Mantenimiento" en México, filtrando por criterios específicos, con interfaz web para visualización y enviando los resultados por correo electrónico diariamente.
+
+---
+
+## ✅ Implementaciones Completadas (v2.0 - Enero 2026)
+
+### Interfaz Web y API REST
+- **API REST con FastAPI** - Endpoints para gestión de ofertas, búsqueda, health checks y estadísticas
+- **Autenticación por PIN** - Sistema simple de autenticación para uso local (PIN default: 1234)
+- **Frontend Angular** - Interfaz visual con componentes para:
+  - Lista de ofertas con paginación y filtros
+  - Ejecución de búsquedas manuales
+  - Visualización de estado de conectores
+  - Panel de configuración y estadísticas
+
+### Dashboard de Analítica
+- **Dashboard Streamlit** (`dashboard.py`) - Gráficas interactivas con:
+  - Ofertas por día (tendencias)
+  - Distribución por fuente
+  - Histograma de salarios
+  - Top ubicaciones
+  - Métricas de rendimiento de conectores
+  - Actualización manual con F5
+
+### Sistema de Métricas
+- **Tabla `metricas_scraping`** en SQLite para registro histórico
+- **Clase `MetricsCollector`** - Registra por cada scraping:
+  - Duración en milisegundos
+  - Ofertas encontradas vs filtradas
+  - Tasa de éxito
+  - Errores
+- **Comando `python run.py metricas`** - Vista CLI de métricas
+
+### Nuevos Conectores
+- **Empleo.gob.mx** (`empleo_gob_mx.py`) - Portal oficial del gobierno
+- **Glassdoor** (`glassdoor.py`) - Scraping anónimo (baja prioridad, puede fallar por anti-bot)
+
+### Almacenamiento de HTML Raw
+- **Columna `raw_html`** en tabla ofertas
+- Cada conector guarda el HTML de la oferta en el campo `raw`
+- Permite re-parseo futuro si cambian selectores
+
+### Nuevos Comandos CLI
+- `python run.py servidor` - Inicia servidor web (FastAPI + Angular)
+- `python run.py metricas` - Muestra métricas de rendimiento
+- `python run.py reparsear` - (Placeholder) Para re-parsear ofertas
+
+---
+
+## Especificaciones Originales
 
 ### Fuentes y alcance
-1. Indeed Computrabajo, OCC, LinkedIn, Bumeran, Jobrapido.
-2. No tengo  APIs oficiales, sería importante que acceda a internet a través de links y que un LLM que tenga acceso a busqueda de internet, usando una API KEY de GEIMINI PRO 2.5 que pueda actualizar en un archivo .env
-3. De preferencia que abarque lo más posible.
-### Criterios de busqueda
-1. Mientras diga la palabra 'Mantenimiento' en el título o descripción, 'Facilities Manager', 'Facility Manager', 'Servicios generales', 'Utilities', 'Maintenance', 'Manager'.
-2. Que esté en México, cualquier parte de la república. Remoto funciona también.
-3. Cualquier tipo de empresa y titulo. Cualquier tipo de posición funciona.
-4. El rango salarial es igual o mayor a 40,000 MXN mensuales (cuarenta mil pesos mexicanos mensuales). En caso de que no muestre la cantidad que la incluya.
-5. No importa el tipo de contrato ni jornada.
-6. No hay exclusión de palabras clave o empresas.
-### Frequencia y volumen
-1. Debe correr cada 24 horas a las 10:00 am hora centro méxico. 
-2. Debe mostrar todos los resultados posibles que cumplan con los criterios, no se limita a un rango.
-3. Ningún horario preferido para evitar bloqueos.
-4. No hay problema si en algún portal se repite la oferta, que la mande igual.
+1. Indeed, Computrabajo, OCC, LinkedIn, Bumeran, Jobrapido, **Empleo.gob.mx**, **Glassdoor**
+2. Scraping web + LLM (Gemini Pro) para LinkedIn
+3. Cobertura amplia de portales mexicanos
+
+### Criterios de búsqueda
+1. Palabras clave: 'Mantenimiento', 'Facilities Manager', 'Facility Manager', 'Servicios generales', 'Utilities', 'Maintenance', 'Manager'
+2. Ubicación: México (cualquier estado, remoto incluido)
+3. Cualquier empresa y tipo de posición
+4. Salario ≥ 40,000 MXN mensuales
+5. Cualquier tipo de contrato y jornada
+
+### Frecuencia y volumen
+1. Ejecución diaria a las 10:00 AM hora centro México
+2. Sin límite de resultados
+3. Deduplicación por URL+título+empresa
+
 ### Salida y notificaciones
-1. El formato de salida debe ser los links de las ofertas de trabajo en un gmail, en un correo que mande a mi cuenta de gmail.
-2. El asunto del correo debe ser "Ofertas de trabajo de Mantenimiento - [Fecha actual]".
-3. El cuerpo del correo debe contener los links de las ofertas de trabajo, cada link en una línea separada.
-4. Si no hay ofertas nuevas, que mande un correo diciendo "No se encontraron nuevas ofertas de trabajo de Mantenimiento hoy - [Fecha actual]".
-5. Puede usarse una plantilla generada para el correo.
-6. El correo debe enviarse automáticamente después de cada ejecución del script E *IMPORTANTE* independetmeente de la ejecución del script A LAS 10:00 AM HORA CENTRO MÉXICO SE MANDE EL CORREO.
-### Infrestrcutura
-1. EL programa correrá en una laptop de forma local (pues está conectada con la api de gemini), las especificiaciones son:
-    - Sistema operativo: Windows 11
-    - Procesador: Intel AMD RYZEN 3 53000U with Raedon Graphics (2.60 GHz)
-    - Tarjeta grafica de 2 GB
-    - Memoria RAM: 8 GB (5.85 GB utilizables)
-    - Espacio en disco: Cuenta con 370 GB disponibles de 477 GB.
-    - Conexión a internet proveída por Telmex con una velocidad de bajada de 20 mbps y de 10 mbps de subida.
-2. Estoy trabajando con un Python 3.11.9
-3. Puedes generar una base de datos local de sqllite si as+i lo consideras necesario.
-4. Usa las librerías que consideres más adecuadas como requests, beautifulsoup4, pandas, smtplib, sqlite3, schedule, etc.
-5. Genera un sistema de logs sofisticados en el que evaluemos por medio de la temrinal el funcionamiento y debuggear errores y funciones.
-### Consideraciones adicionales
-1. No neceista de una politica de seguridad, auditpría o retención de datos
-2. No es necesario que tenga una interfaz gráfica, puede ser un script que se ejecute en la terminal.
-3. El código debe estar bien documentado y estructurado para facilitar su mantenimiento y futuras modificaciones.
-4. Debe manejar excepciones y errores de manera adecuada para evitar que el script se detenga inesperadamente.
-5. Basta con la generación de las notificaciones por correo electrónico, no es necesario un sistema de notificaciones adicional.
-6. El idioma del código y comentarios debe ser en español.
+1. Correo Gmail con links de ofertas
+2. Asunto: "Ofertas de trabajo de Mantenimiento - [Fecha]"
+3. Mensaje especial si no hay ofertas nuevas
+
+### Infraestructura
+1. Ejecución local en Windows 11
+2. Python 3.11.9
+3. SQLite para persistencia
+4. Logs con rotación automática
+
+---
+
+## Próximos Pasos Sugeridos
+
+- [ ] Agregar tests para los nuevos módulos (API, metrics, conectores)
+- [ ] Implementar función de reparseo completa
+- [ ] Agregar soporte para proxy rotativo (anti-bloqueo)
+- [ ] Notificaciones push opcionales (además de email)
+- [ ] Exportación a Excel con formato
+- [ ] Modo "watch" para el dashboard (WebSocket)

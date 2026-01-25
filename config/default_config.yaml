@@ -26,10 +26,14 @@ plataformas_activas:
   - occ
   - bumeran
   - jobrapido
+  - empleo_gob_mx
+  # - glassdoor  # Baja prioridad, puede fallar por protección anti-bot
 limite_por_fuente: 50
 # Conectores que requieren navegador headless (Playwright)
 conectores_navegador:
   - bumeran
+  - empleo_gob_mx
+  - glassdoor
 notificaciones:
   enviar_correo: true
   plantilla: correo_basico.html
@@ -41,3 +45,8 @@ persistencia:
   ruta_sqlite: data/ofertas.db
   exportar_csv: true
   ruta_csv: exports/ofertas_mantenimiento.csv
+# Configuración del servidor API
+api:
+  host: 127.0.0.1
+  puerto: 8000
+  pin: "1234"  # Cambiar en producción o usar variable APP_PIN

@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import csv
+import json
 import sqlite3
 from pathlib import Path
-from typing import Iterable, Set
+from typing import Iterable, Set, Optional
 
 import pandas as pd
 
@@ -49,10 +50,17 @@ class PersistenceManager:
                     moneda TEXT,
                     fecha_publicacion TEXT,
                     descripcion_resumen TEXT,
-                    scraped_at TEXT
+                    scraped_at TEXT,
+                    raw_html TEXT
                 )
                 """
             )
+            # Verificar si existe la columna raw_html, agregarla si no
+            cursor = conn.execute("PRAGMA table_info(ofertas)")
+            columnas = {row[1] for row in cursor.fetchall()}
+            if "raw_html" not in columnas:
+                conn.execute("ALTER TABLE ofertas ADD COLUMN raw_html TEXT")
+                logger.info("Columna raw_html agregada a la tabla ofertas")
             conn.commit()
 
     def guardar(self, ofertas: Iterable[JobOffer]) -> None:
@@ -81,6 +89,7 @@ class PersistenceManager:
                     oferta.fecha_publicacion.isoformat() if oferta.fecha_publicacion else None,
                     oferta.descripcion_resumen,
                     oferta.scraped_at.isoformat(),
+                    oferta.raw.get("html") if oferta.raw else None,
                 )
                 for oferta in ofertas
             ]
@@ -89,8 +98,8 @@ class PersistenceManager:
                 INSERT OR REPLACE INTO ofertas (
                     id, titulo, empresa, url, fuente, ubicacion, modalidad,
                     tipo_contrato, seniority, salario_min, salario_max, moneda,
-                    fecha_publicacion, descripcion_resumen, scraped_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    fecha_publicacion, descripcion_resumen, scraped_at, raw_html
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 filas,
             )

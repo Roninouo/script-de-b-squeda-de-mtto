@@ -19,6 +19,11 @@ console = Console()
 logger = get_logger(__name__)
 app = typer.Typer(help="Automatización de ofertas de trabajo de Mantenimiento en México")
 
+# Valores por defecto
+DEFAULT_CONFIG = Path("config/default_config.yaml")
+DEFAULT_HOST = "127.0.0.1"
+DEFAULT_PORT = 8000
+
 
 def _cargar_config(ruta_config: Path) -> Config:
     config = load_config(ruta_config)
@@ -102,7 +107,7 @@ def enviar_correo_cmd(
 
 @app.command("health-check")
 def health_check_cmd(
-    ruta_config: Path = typer.Option(Path("config/default_config.yaml"), help="Ruta del archivo de configuración"),
+    ruta_config: Path = typer.Option(DEFAULT_CONFIG, help="Ruta del archivo de configuración"),
 ) -> None:
     """Verifica el estado de salud de todos los conectores."""
     from .core.health import HealthChecker
@@ -127,6 +132,86 @@ def health_check_cmd(
     fallidos = checker.alertar_conectores_fallidos(reporte)
     if fallidos:
         console.print(f"\n[yellow]⚠️ Conectores que requieren atención: {', '.join(fallidos)}[/yellow]")
+
+
+@app.command("servidor")
+def servidor_cmd(
+    host: str = typer.Option(DEFAULT_HOST, help="Host para el servidor"),
+    puerto: int = typer.Option(DEFAULT_PORT, help="Puerto para el servidor"),
+    reload: bool = typer.Option(False, help="Recargar automáticamente en cambios (desarrollo)"),
+) -> None:
+    """Inicia el servidor API REST con interfaz web."""
+    try:
+        import uvicorn
+    except ImportError:
+        console.print("[red]Error: uvicorn no está instalado.[/red]")
+        console.print("Instala con: pip install uvicorn[standard]")
+        raise typer.Exit(1)
+    
+    console.print(f"[green]Iniciando servidor en http://{host}:{puerto}[/green]")
+    console.print(f"[cyan]Documentación API: http://{host}:{puerto}/api/docs[/cyan]")
+    console.print(f"[cyan]PIN por defecto: 1234 (cambiar con variable APP_PIN)[/cyan]")
+    console.print("[yellow]Presiona Ctrl+C para detener[/yellow]\n")
+    
+    uvicorn.run(
+        "src.api.main:app",
+        host=host,
+        port=puerto,
+        reload=reload,
+    )
+
+
+@app.command("metricas")
+def metricas_cmd(
+    dias: int = typer.Option(7, help="Días a mostrar"),
+) -> None:
+    """Muestra métricas de rendimiento de los conectores."""
+    from .core.metrics import MetricsCollector
+    
+    collector = MetricsCollector()
+    
+    # Tasa de éxito
+    console.print("\n[bold cyan]📊 Tasa de éxito por conector[/bold cyan]")
+    tasas = collector.obtener_tasa_exito_por_conector(dias)
+    if tasas:
+        for conector, tasa in tasas.items():
+            color = "green" if tasa >= 80 else "yellow" if tasa >= 50 else "red"
+            console.print(f"  [{color}]{conector}: {tasa}%[/{color}]")
+    else:
+        console.print("  [dim]Sin datos disponibles[/dim]")
+    
+    # Tiempo promedio
+    console.print("\n[bold cyan]⏱️ Tiempo promedio de ejecución[/bold cyan]")
+    tiempos = collector.obtener_promedio_duracion(dias)
+    if tiempos:
+        for conector, tiempo in tiempos.items():
+            console.print(f"  {conector}: {tiempo:.0f}ms")
+    else:
+        console.print("  [dim]Sin datos disponibles[/dim]")
+    
+    # Últimas métricas
+    console.print("\n[bold cyan]📋 Últimas 5 ejecuciones[/bold cyan]")
+    recientes = collector.obtener_metricas_recientes(5)
+    if recientes:
+        for m in recientes:
+            estado = "[green]✅[/green]" if m.exitoso else "[red]❌[/red]"
+            console.print(
+                f"  {estado} {m.conector}: {m.ofertas_encontradas} ofertas "
+                f"({m.duracion_ms:.0f}ms) - {m.timestamp.strftime('%Y-%m-%d %H:%M')}"
+            )
+    else:
+        console.print("  [dim]Sin métricas registradas[/dim]")
+
+
+@app.command("reparsear")
+def reparsear_cmd(
+    fuente: Optional[str] = typer.Option(None, help="Reparsear solo una fuente específica"),
+) -> None:
+    """Reparsea ofertas usando el HTML raw almacenado."""
+    console.print("[yellow]⚠️ Función de reparseo en desarrollo[/yellow]")
+    console.print("Esta función permitirá re-extraer datos de ofertas")
+    console.print("cuando los selectores de una fuente cambien.")
+
 
 
 if __name__ == "__main__":
