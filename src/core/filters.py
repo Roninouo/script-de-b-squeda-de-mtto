@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import unicodedata
 from typing import Iterable, List
+from urllib.parse import urlparse
 
 from rapidfuzz import fuzz
 
@@ -20,6 +21,8 @@ class JobFilter:
     def filtrar(self, ofertas: Iterable[JobOffer]) -> List[JobOffer]:
         resultados: List[JobOffer] = []
         for oferta in ofertas:
+            if not self._cumple_url_valida(oferta):
+                continue
             if not self._cumple_palabras_clave(oferta):
                 continue
             if not self._cumple_ubicacion(oferta):
@@ -64,3 +67,23 @@ class JobFilter:
         if salario_min is None:
             return True
         return salario_min >= self.config.salario_minimo
+
+    @staticmethod
+    def _cumple_url_valida(oferta: JobOffer) -> bool:
+        """Descarta ofertas con URLs vacías o malformadas.
+
+        Args:
+            oferta: Oferta a validar
+
+        Returns:
+            True si la URL es válida (http/https con dominio), False en caso contrario
+        """
+        url = oferta.url
+        if not url or not url.strip():
+            return False
+        try:
+            resultado = urlparse(url)
+            # Validar que tenga esquema http/https y un dominio
+            return resultado.scheme in ("http", "https") and bool(resultado.netloc)
+        except Exception:
+            return False

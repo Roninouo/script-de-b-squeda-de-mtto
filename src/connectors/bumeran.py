@@ -1,97 +1,180 @@
-"""Conector para Bumeran México.
+"""Conector para Bumeran México usando Playwright.
 
-NOTA: Bumeran usa una SPA (Single Page Application) con React que carga
-contenido dinámicamente. El scraping tradicional con requests/BeautifulSoup
-NO funciona correctamente. Este conector está deshabilitado temporalmente.
-
-Para habilitar scraping de Bumeran se requeriría:
-1. Selenium/Playwright para renderizar JavaScript
-2. O encontrar una API interna que retorne JSON
+Bumeran es una SPA (Single Page Application) con React que requiere
+renderizado JavaScript para extraer las ofertas de trabajo.
 """
 from __future__ import annotations
 
-from typing import Iterable, List
+import re
 from pathlib import Path
+from typing import Iterable, List
 
 from bs4 import BeautifulSoup
 
 from ..core.models import JobOffer
 from ..utils.config import Config
 from ..utils.logger import get_logger
-from .base import BaseConnector
+from .browser_base import BrowserConnector
 
 logger = get_logger(__name__)
 
 
-class Connector(BaseConnector):
+class Connector(BrowserConnector):
+    """Conector de Bumeran usando Playwright para renderizar la SPA."""
+
     nombre = "bumeran"
-    BASE_URL = "https://www.bumeran.com.mx/empleos-busqueda.html"
-    # Flag para deshabilitar este conector (SPA no scrapeable con requests)
-    DISABLED = True
+    BASE_URL = "https://www.bumeran.com.mx/empleos-busqueda-{keyword}.html"
+    # Selectores CSS actualizados para la SPA de Bumeran
+    SELECTOR_CARDS = '[class*="CardAviso"], [class*="aviso"], [data-qa="aviso"]'
+    SELECTOR_TITULO = 'h2 a, [class*="Title"] a, [data-qa="aviso-titulo"]'
+    SELECTOR_EMPRESA = '[class*="Empresa"], [class*="company"], [data-qa="aviso-empresa"]'
+    SELECTOR_UBICACION = '[class*="Ubicacion"], [class*="location"], [data-qa="aviso-ubicacion"]'
+    SELECTOR_SALARIO = '[class*="Salario"], [class*="salary"], [data-qa="aviso-salario"]'
+    SELECTOR_RESUMEN = '[class*="Resumen"], [class*="description"]'
+    # Tiempo de espera para que cargue el contenido dinámico (ms)
+    WAIT_TIMEOUT = 15000
 
     def buscar(self, config: Config) -> Iterable[JobOffer]:
-        if self.DISABLED:
-            logger.warning(
-                "Conector Bumeran deshabilitado: el sitio usa SPA/React que requiere "
-                "renderizado JavaScript. Considera usar Selenium o remover de plataformas_activas."
-            )
-            return []
-
+        """Busca ofertas en Bumeran usando Playwright para renderizar la SPA."""
         ofertas: List[JobOffer] = []
         keyword = config.palabras_clave_incluir[0] if config.palabras_clave_incluir else "mantenimiento"
-        page = 1
-        while len(ofertas) < config.limite_por_fuente:
-            params = {
-                "q": keyword,
-                "pais": "mx",
-                "page": page,
-            }
-            respuesta = self._get(self.BASE_URL, params=params)
-            soup = BeautifulSoup(respuesta.text, "lxml")
-            # Snapshot HTML de la primera página para depurar selectores
-            if page == 1:
-                try:
-                    snapshot_dir = Path("logs") / "snapshots"
-                    snapshot_dir.mkdir(parents=True, exist_ok=True)
-                    (snapshot_dir / f"bumeran_page_{page}.html").write_text(respuesta.text, encoding="utf-8")
-                except Exception:
-                    pass
-            cards = soup.select("li.aviso")
-            if not cards:
-                break
-            for card in cards:
-                if len(ofertas) >= config.limite_por_fuente:
-                    break
-                titulo_el = card.select_one("h2 a")
-                empresa_el = card.select_one("span.navisonav-empresa")
-                ubicacion_el = card.select_one("span.navisonav-ubicacion")
-                resumen_el = card.select_one("p.resumen")
+        # Formatear keyword para URL (espacios -> guiones)
+        keyword_url = keyword.lower().replace(" ", "-")
 
-                if not titulo_el:
-                    continue
+        try:
+            with self._get_page(headless=True) as page:
+                url = self.BASE_URL.format(keyword=keyword_url)
+                logger.info(f"Bumeran: navegando a {url}")
 
-                url = titulo_el.get("href") or ""
-                if url and not url.startswith("http"):
-                    url = f"https://www.bumeran.com.mx{url}"
+                page.goto(url, wait_until="domcontentloaded")
 
-                oferta = JobOffer(
-                    titulo=self._limpiar_texto(titulo_el.text),
-                    empresa=self._limpiar_texto(empresa_el.text if empresa_el else ""),
-                    url=url,
-                    fuente=self.nombre,
-                    ubicacion=self._limpiar_texto(ubicacion_el.text if ubicacion_el else "México"),
-                    modalidad=None,
-                    tipo_contrato=None,
-                    seniority=None,
-                    salario_min=None,
-                    salario_max=None,
-                    moneda=None,
-                    fecha_publicacion=None,
-                    descripcion_resumen=self._limpiar_texto(resumen_el.text if resumen_el else ""),
-                    raw={},
+                # Esperar a que cargue el contenido dinámico
+                content_loaded = self._wait_for_content(
+                    page, self.SELECTOR_CARDS, timeout=self.WAIT_TIMEOUT
                 )
-                ofertas.append(oferta)
-            # siguiente página
-            page += 1
+
+                if not content_loaded:
+                    logger.warning("Bumeran: no se detectaron cards de ofertas, intentando scroll")
+                    # Intentar scroll para cargar contenido lazy
+                    self._scroll_page(page, scroll_count=3, delay_ms=2000)
+
+                # Guardar snapshot para debugging
+                html_content = page.content()
+                self._guardar_snapshot(html_content, page_num=1)
+
+                # Parsear con BeautifulSoup
+                soup = BeautifulSoup(html_content, "lxml")
+                cards = soup.select(self.SELECTOR_CARDS)
+
+                if not cards:
+                    logger.warning(
+                        f"Bumeran: no se encontraron ofertas con selectores actuales. "
+                        f"Revisa logs/snapshots/bumeran_page_1.html"
+                    )
+                    return []
+
+                logger.info(f"Bumeran: encontradas {len(cards)} cards de ofertas")
+
+                for card in cards:
+                    if len(ofertas) >= config.limite_por_fuente:
+                        break
+
+                    oferta = self._parsear_card(card)
+                    if oferta:
+                        ofertas.append(oferta)
+
+        except ImportError:
+            logger.error(
+                "Playwright no instalado. Ejecuta:\n"
+                "  pip install playwright\n"
+                "  playwright install chromium"
+            )
+            return []
+        except Exception as e:
+            logger.error(f"Error en Bumeran: {e}")
+            return []
+
         logger.info(f"Bumeran devolvió {len(ofertas)} ofertas")
         return ofertas
+
+    def _parsear_card(self, card) -> JobOffer | None:
+        """Extrae datos de una card de oferta."""
+        # Buscar título y URL
+        titulo_el = card.select_one(self.SELECTOR_TITULO)
+        if not titulo_el:
+            return None
+
+        titulo = self._limpiar_texto(titulo_el.text)
+        url = titulo_el.get("href") or ""
+        if url and not url.startswith("http"):
+            url = f"https://www.bumeran.com.mx{url}"
+
+        # Empresa
+        empresa_el = card.select_one(self.SELECTOR_EMPRESA)
+        empresa = self._limpiar_texto(empresa_el.text if empresa_el else "")
+
+        # Ubicación
+        ubicacion_el = card.select_one(self.SELECTOR_UBICACION)
+        ubicacion = self._limpiar_texto(ubicacion_el.text if ubicacion_el else "México")
+
+        # Salario (intentar extraer)
+        salario_min, salario_max, moneda = self._extraer_salario(card)
+
+        # Resumen
+        resumen_el = card.select_one(self.SELECTOR_RESUMEN)
+        resumen = self._limpiar_texto(resumen_el.text if resumen_el else "")
+
+        return JobOffer(
+            titulo=titulo,
+            empresa=empresa,
+            url=url,
+            fuente=self.nombre,
+            ubicacion=ubicacion,
+            modalidad=None,
+            tipo_contrato=None,
+            seniority=None,
+            salario_min=salario_min,
+            salario_max=salario_max,
+            moneda=moneda,
+            fecha_publicacion=None,
+            descripcion_resumen=resumen,
+            raw={},
+        )
+
+    def _extraer_salario(self, card) -> tuple[float | None, float | None, str | None]:
+        """Intenta extraer información de salario de la card."""
+        salario_el = card.select_one(self.SELECTOR_SALARIO)
+        if not salario_el:
+            return None, None, None
+
+        texto = self._limpiar_texto(salario_el.text)
+        if not texto:
+            return None, None, None
+
+        # Intentar parsear rangos como "$15,000 - $20,000 MXN"
+        numeros = re.findall(r"[\d,]+", texto)
+        moneda = "MXN" if "mxn" in texto.lower() or "$" in texto else None
+
+        try:
+            if len(numeros) >= 2:
+                salario_min = float(numeros[0].replace(",", ""))
+                salario_max = float(numeros[1].replace(",", ""))
+                return salario_min, salario_max, moneda
+            elif len(numeros) == 1:
+                salario = float(numeros[0].replace(",", ""))
+                return salario, salario, moneda
+        except (ValueError, IndexError):
+            pass
+
+        return None, None, None
+
+    def _guardar_snapshot(self, html: str, page_num: int) -> None:
+        """Guarda HTML para debugging de selectores."""
+        try:
+            snapshot_dir = Path("logs") / "snapshots"
+            snapshot_dir.mkdir(parents=True, exist_ok=True)
+            filepath = snapshot_dir / f"bumeran_page_{page_num}.html"
+            filepath.write_text(html, encoding="utf-8")
+            logger.debug(f"Snapshot guardado: {filepath}")
+        except Exception as e:
+            logger.warning(f"No se pudo guardar snapshot: {e}")

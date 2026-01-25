@@ -27,9 +27,15 @@ plataformas_activas:
   - bumeran
   - jobrapido
 limite_por_fuente: 50
+# Conectores que requieren navegador headless (Playwright)
+conectores_navegador:
+  - bumeran
 notificaciones:
   enviar_correo: true
   plantilla: correo_basico.html
+  # Configuración de reintentos para envío de correo
+  reintentos_smtp: 3
+  retardo_base_segundos: 1.0
 persistencia:
   usar_sqlite: true
   ruta_sqlite: data/ofertas.db

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import os
 import smtplib
+import time
 from dataclasses import dataclass
 from email.message import EmailMessage
 from pathlib import Path
@@ -14,6 +15,10 @@ from ..core.models import JobOffer
 from .logger import get_logger
 
 logger = get_logger(__name__)
+
+# Configuración de reintentos
+MAX_REINTENTOS_SMTP = 3
+RETARDO_BASE_SEGUNDOS = 1.0
 
 
 def _formatear_salario(oferta: JobOffer) -> str:
@@ -103,8 +108,30 @@ def enviar_correo(
     mensaje.set_content(texto_plano)
     mensaje.add_alternative(contenido_html, subtype="html")
 
-    with smtplib.SMTP("smtp.gmail.com", 587) as server:
-        server.starttls()
-        server.login(username, password)
-        server.send_message(mensaje)
-        logger.info(f"Correo enviado a {destinatario} con {len(enlaces)} ofertas")
+    # Envío con retry y backoff exponencial
+    last_exception = None
+    for intento in range(1, MAX_REINTENTOS_SMTP + 1):
+        try:
+            with smtplib.SMTP("smtp.gmail.com", 587) as server:
+                server.starttls()
+                server.login(username, password)
+                server.send_message(mensaje)
+                logger.info(f"Correo enviado a {destinatario} con {len(enlaces)} ofertas")
+                return  # Éxito, salir de la función
+        except (smtplib.SMTPException, OSError, TimeoutError) as e:
+            last_exception = e
+            if intento < MAX_REINTENTOS_SMTP:
+                delay = RETARDO_BASE_SEGUNDOS * (2 ** (intento - 1))  # 1s, 2s, 4s
+                logger.warning(
+                    f"Error SMTP (intento {intento}/{MAX_REINTENTOS_SMTP}), "
+                    f"reintentando en {delay:.1f}s: {e}"
+                )
+                time.sleep(delay)
+            else:
+                logger.error(
+                    f"Fallo envío de correo después de {MAX_REINTENTOS_SMTP} intentos: {e}"
+                )
+
+    # Si llegamos aquí, todos los intentos fallaron
+    if last_exception:
+        raise last_exception

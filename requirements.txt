@@ -14,3 +14,6 @@ google-generativeai==0.5.4
 pytz==2024.1
 pytest==8.3.2
 PyYAML==6.0.2
+# Playwright para scraping de SPAs (Bumeran)
+# Requiere ejecutar: playwright install chromium
+playwright==1.45.0
