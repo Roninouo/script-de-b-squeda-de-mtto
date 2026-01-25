@@ -1,0 +1,54 @@
+n<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ofertas de trabajo de Mantenimiento</title>
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: #1f2937;
+      }
+      h1 {
+        font-size: 20px;
+        color: #111827;
+      }
+      p {
+        font-size: 14px;
+      }
+      ul {
+        padding-left: 16px;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      a {
+        color: #2563eb;
+      }
+      .empty {
+        font-style: italic;
+        color: #4b5563;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Ofertas de trabajo de Mantenimiento - {{ fecha_actual }}</h1>
+    <p>Hola,</p>
+    {% if enlaces %}
+    <p>Te comparto las ofertas encontradas durante la última ejecución:</p>
+    <ul>
+      {% for enlace in enlaces %}
+      <li>
+        <a href="{{ enlace.url }}" target="_blank">{{ enlace.titulo }}</a>
+        <span>— {{ enlace.fuente|capitalize }}</span>
+        {% if enlace.empresa %}<span> · {{ enlace.empresa }}</span>{% endif %}
+        {% if enlace.ubicacion %}<span> · {{ enlace.ubicacion }}</span>{% endif %}
+        {% if enlace.salario %}<br><small style="color: #059669; font-weight: 600;">💰 {{ enlace.salario }}</small>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">{{ mensaje_sin_resultados }}</p>
+    {% endif %}
+    <p>Este correo se generó automáticamente por el script programado.</p>
+  </body>
+</html>

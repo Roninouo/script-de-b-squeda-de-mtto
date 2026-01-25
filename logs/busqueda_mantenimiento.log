@@ -1,0 +1,307 @@
+2025-09-27 21:15:33 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-27 21:15:40 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-27 21:15:40 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-27 21:15:45 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector computrabajo: Redirect response '301 Moved Permanently' for url 'https://www.computrabajo.com.mx/trabajo-de-mantenimiento'
+Redirect location: 'https://mx.computrabajo.com/trabajo-de-mantenimiento'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/301
+2025-09-27 21:15:45 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-27 21:15:54 | INFO | src.connectors.occ:buscar:79 | OCC devolvió 0 ofertas
+2025-09-27 21:15:54 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-27 21:15:59 | INFO | src.connectors.bumeran:buscar:59 | Bumeran devolvió 0 ofertas
+2025-09-27 21:15:59 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-27 21:16:05 | INFO | src.connectors.jobrapido:buscar:58 | Jobrapido devolvió 0 ofertas
+2025-09-27 21:16:05 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin
+2025-09-27 21:16:09 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector linkedin: 404 models/gemini-1.5-pro-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-09-27 21:16:09 | INFO | src.core.aggregator:recolectar:42 | Total de ofertas recolectadas antes de filtros: 0
+2025-09-27 21:16:09 | INFO | src.core.aggregator:recolectar:45 | Total de ofertas después de filtros y deduplicación: 0
+2025-09-27 21:16:09 | INFO | src.core.persistence:_guardar_sqlite:98 | Se guardaron 0 ofertas en SQLite
+2025-09-27 21:16:11 | INFO | src.core.persistence:_exportar_csv:126 | Se exportaron 0 ofertas a exports\ofertas_mantenimiento.csv
+2025-09-27 21:16:36 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-27 21:16:38 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-27 21:16:38 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-27 21:16:40 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector computrabajo: Redirect response '301 Moved Permanently' for url 'https://www.computrabajo.com.mx/trabajo-de-mantenimiento'
+Redirect location: 'https://mx.computrabajo.com/trabajo-de-mantenimiento'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/301
+2025-09-27 21:16:40 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-27 21:16:44 | INFO | src.connectors.occ:buscar:79 | OCC devolvió 0 ofertas
+2025-09-27 21:16:44 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-27 21:16:48 | INFO | src.connectors.bumeran:buscar:59 | Bumeran devolvió 0 ofertas
+2025-09-27 21:16:48 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-27 21:16:53 | INFO | src.connectors.jobrapido:buscar:58 | Jobrapido devolvió 0 ofertas
+2025-09-27 21:16:53 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin
+2025-09-27 21:16:55 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector linkedin: 404 models/gemini-1.5-pro-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-09-27 21:16:56 | INFO | src.core.aggregator:recolectar:42 | Total de ofertas recolectadas antes de filtros: 0
+2025-09-27 21:16:56 | INFO | src.core.aggregator:recolectar:45 | Total de ofertas después de filtros y deduplicación: 0
+2025-09-27 21:16:56 | INFO | src.core.persistence:_guardar_sqlite:98 | Se guardaron 0 ofertas en SQLite
+2025-09-27 21:16:56 | INFO | src.core.persistence:_exportar_csv:126 | Se exportaron 0 ofertas a exports\ofertas_mantenimiento.csv
+2025-09-27 21:17:34 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-27 21:17:36 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-27 21:17:36 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-27 21:17:39 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector computrabajo: Redirect response '301 Moved Permanently' for url 'https://www.computrabajo.com.mx/trabajo-de-mantenimiento'
+Redirect location: 'https://mx.computrabajo.com/trabajo-de-mantenimiento'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/301
+2025-09-27 21:17:39 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-27 21:20:58 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-27 21:21:00 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-27 21:21:00 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-27 21:21:03 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector computrabajo: Redirect response '301 Moved Permanently' for url 'https://www.computrabajo.com.mx/trabajo-de-mantenimiento'
+Redirect location: 'https://mx.computrabajo.com/trabajo-de-mantenimiento'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/301
+2025-09-27 21:21:03 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-27 21:21:08 | INFO | src.connectors.occ:buscar:79 | OCC devolvió 0 ofertas
+2025-09-27 21:21:08 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-27 21:21:11 | INFO | src.connectors.bumeran:buscar:59 | Bumeran devolvió 0 ofertas
+2025-09-27 21:21:11 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-27 21:21:19 | INFO | src.connectors.jobrapido:buscar:58 | Jobrapido devolvió 0 ofertas
+2025-09-27 21:21:19 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin
+2025-09-27 21:21:21 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector linkedin: 404 models/gemini-1.5-pro-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-09-27 21:21:21 | INFO | src.core.aggregator:recolectar:42 | Total de ofertas recolectadas antes de filtros: 0
+2025-09-27 21:21:21 | INFO | src.core.aggregator:recolectar:45 | Total de ofertas después de filtros y deduplicación: 0
+2025-09-27 21:21:21 | INFO | src.core.persistence:_guardar_sqlite:98 | Se guardaron 0 ofertas en SQLite
+2025-09-27 21:21:21 | INFO | src.core.persistence:_exportar_csv:126 | Se exportaron 0 ofertas a exports\ofertas_mantenimiento.csv
+2025-09-27 21:27:43 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-27 21:27:45 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-27 21:27:45 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-27 21:27:47 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector computrabajo: Redirect response '301 Moved Permanently' for url 'https://www.computrabajo.com.mx/trabajo-de-mantenimiento'
+Redirect location: 'https://mx.computrabajo.com/trabajo-de-mantenimiento'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/301
+2025-09-27 21:27:47 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-27 21:27:51 | INFO | src.connectors.occ:buscar:79 | OCC devolvió 0 ofertas
+2025-09-27 21:27:51 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-27 21:27:55 | INFO | src.connectors.bumeran:buscar:59 | Bumeran devolvió 0 ofertas
+2025-09-27 21:27:55 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-27 21:27:59 | INFO | src.connectors.jobrapido:buscar:58 | Jobrapido devolvió 0 ofertas
+2025-09-27 21:27:59 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin
+2025-09-27 21:28:01 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector linkedin: 404 models/gemini-1.5-pro-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-09-27 21:28:01 | INFO | src.core.aggregator:recolectar:42 | Total de ofertas recolectadas antes de filtros: 0
+2025-09-27 21:28:01 | INFO | src.core.aggregator:recolectar:45 | Total de ofertas después de filtros y deduplicación: 0
+2025-09-27 21:28:01 | INFO | src.core.persistence:_guardar_sqlite:98 | Se guardaron 0 ofertas en SQLite
+2025-09-27 21:28:01 | INFO | src.core.persistence:_exportar_csv:126 | Se exportaron 0 ofertas a exports\ofertas_mantenimiento.csv
+2025-09-27 21:34:05 | ERROR | src.core.aggregator:_cargar_conectores:29 | No se pudo cargar el conector indeed: Using http2=True, but the 'h2' package is not installed. Make sure to install httpx using `pip install httpx[http2]`.
+2025-09-27 21:34:05 | ERROR | src.core.aggregator:_cargar_conectores:29 | No se pudo cargar el conector computrabajo: Using http2=True, but the 'h2' package is not installed. Make sure to install httpx using `pip install httpx[http2]`.
+2025-09-27 21:34:05 | ERROR | src.core.aggregator:_cargar_conectores:29 | No se pudo cargar el conector occ: Using http2=True, but the 'h2' package is not installed. Make sure to install httpx using `pip install httpx[http2]`.
+2025-09-27 21:34:05 | ERROR | src.core.aggregator:_cargar_conectores:29 | No se pudo cargar el conector bumeran: Using http2=True, but the 'h2' package is not installed. Make sure to install httpx using `pip install httpx[http2]`.
+2025-09-27 21:34:05 | ERROR | src.core.aggregator:_cargar_conectores:29 | No se pudo cargar el conector jobrapido: Using http2=True, but the 'h2' package is not installed. Make sure to install httpx using `pip install httpx[http2]`.
+2025-09-27 21:34:07 | ERROR | src.core.aggregator:_cargar_conectores:29 | No se pudo cargar el conector linkedin: Using http2=True, but the 'h2' package is not installed. Make sure to install httpx using `pip install httpx[http2]`.
+2025-09-27 21:34:07 | INFO | src.core.aggregator:recolectar:42 | Total de ofertas recolectadas antes de filtros: 0
+2025-09-27 21:34:07 | INFO | src.core.aggregator:recolectar:45 | Total de ofertas después de filtros y deduplicación: 0
+2025-09-27 21:34:07 | INFO | src.core.persistence:_guardar_sqlite:98 | Se guardaron 0 ofertas en SQLite
+2025-09-27 21:34:07 | INFO | src.core.persistence:_exportar_csv:126 | Se exportaron 0 ofertas a exports\ofertas_mantenimiento.csv
+2025-09-27 21:34:56 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-27 21:34:59 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-27 21:34:59 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-27 21:35:03 | INFO | src.connectors.computrabajo:buscar:74 | Computrabajo devolvió 20 ofertas
+2025-09-27 21:35:03 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-27 21:35:06 | INFO | src.connectors.occ:buscar:79 | OCC devolvió 0 ofertas
+2025-09-27 21:35:06 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-27 21:35:07 | INFO | src.connectors.bumeran:buscar:59 | Bumeran devolvió 0 ofertas
+2025-09-27 21:35:07 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-27 21:35:11 | INFO | src.connectors.jobrapido:buscar:58 | Jobrapido devolvió 0 ofertas
+2025-09-27 21:35:11 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin
+2025-09-27 21:35:12 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector linkedin: 404 models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2025-09-27 21:35:12 | INFO | src.core.aggregator:recolectar:42 | Total de ofertas recolectadas antes de filtros: 20
+2025-09-27 21:35:12 | INFO | src.core.aggregator:recolectar:45 | Total de ofertas después de filtros y deduplicación: 18
+2025-09-27 21:35:12 | INFO | src.core.persistence:_guardar_sqlite:98 | Se guardaron 18 ofertas en SQLite
+2025-09-27 21:35:12 | INFO | src.core.persistence:_exportar_csv:126 | Se exportaron 18 ofertas a exports\ofertas_mantenimiento.csv
+2025-09-27 21:46:09 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-27 21:46:12 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50&start=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-27 21:46:12 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-27 21:52:45 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-27 21:52:49 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50&start=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-27 21:52:49 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-27 21:52:56 | INFO | src.connectors.computrabajo:buscar:82 | Computrabajo devolvió 50 ofertas
+2025-09-27 21:52:56 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-27 21:52:58 | INFO | src.connectors.occ:buscar:86 | OCC devolvió 0 ofertas
+2025-09-27 21:52:58 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-27 21:53:01 | INFO | src.connectors.bumeran:buscar:67 | Bumeran devolvió 0 ofertas
+2025-09-27 21:53:01 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-27 21:53:05 | INFO | src.connectors.jobrapido:buscar:66 | Jobrapido devolvió 0 ofertas
+2025-09-27 21:53:05 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin
+2025-09-27 21:53:27 | ERROR | src.utils.gemini_client:buscar_ofertas:47 | Error al parsear JSON de Gemini: Expecting value: line 1 column 1 (char 0)
+2025-09-27 21:53:27 | INFO | src.connectors.linkedin:buscar:50 | Gemini-LinkedIn devolvió 0 ofertas
+2025-09-27 21:53:27 | INFO | src.core.aggregator:recolectar:42 | Total de ofertas recolectadas antes de filtros: 50
+2025-09-27 21:53:27 | INFO | src.core.aggregator:recolectar:45 | Total de ofertas después de filtros y deduplicación: 47
+2025-09-27 21:53:27 | INFO | src.core.persistence:_guardar_sqlite:98 | Se guardaron 47 ofertas en SQLite
+2025-09-27 21:53:27 | INFO | src.core.persistence:_exportar_csv:126 | Se exportaron 47 ofertas a exports\ofertas_mantenimiento.csv
+2025-09-27 22:11:25 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-27 22:11:27 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50&start=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-27 22:11:27 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-27 22:11:34 | INFO | src.connectors.computrabajo:buscar:82 | Computrabajo devolvió 50 ofertas
+2025-09-27 22:11:34 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-27 22:11:36 | INFO | src.connectors.occ:buscar:86 | OCC devolvió 0 ofertas
+2025-09-27 22:11:36 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-27 22:11:38 | INFO | src.connectors.bumeran:buscar:67 | Bumeran devolvió 0 ofertas
+2025-09-27 22:11:38 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-27 22:11:41 | INFO | src.connectors.jobrapido:buscar:66 | Jobrapido devolvió 0 ofertas
+2025-09-27 22:11:41 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin
+2025-09-27 22:11:57 | ERROR | src.utils.gemini_client:buscar_ofertas:47 | Error al parsear JSON de Gemini: Expecting value: line 1 column 1 (char 0)
+2025-09-27 22:11:57 | INFO | src.connectors.linkedin:buscar:50 | Gemini-LinkedIn devolvió 0 ofertas
+2025-09-27 22:11:57 | INFO | src.core.aggregator:recolectar:42 | Total de ofertas recolectadas antes de filtros: 50
+2025-09-27 22:11:57 | INFO | src.core.aggregator:recolectar:45 | Total de ofertas después de filtros y deduplicación: 47
+2025-09-27 22:11:57 | INFO | src.core.persistence:_guardar_sqlite:98 | Se guardaron 47 ofertas en SQLite
+2025-09-27 22:11:57 | INFO | src.core.persistence:_exportar_csv:126 | Se exportaron 47 ofertas a exports\ofertas_mantenimiento.csv
+2025-09-27 22:12:18 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-27 22:12:21 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50&start=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-27 22:12:21 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-27 22:12:28 | INFO | src.connectors.computrabajo:buscar:82 | Computrabajo devolvió 50 ofertas
+2025-09-27 22:12:28 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-27 22:12:30 | INFO | src.connectors.occ:buscar:86 | OCC devolvió 0 ofertas
+2025-09-27 22:12:30 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-27 22:12:32 | INFO | src.connectors.bumeran:buscar:67 | Bumeran devolvió 0 ofertas
+2025-09-27 22:12:32 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-27 22:12:36 | INFO | src.connectors.jobrapido:buscar:66 | Jobrapido devolvió 0 ofertas
+2025-09-27 22:12:36 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin
+2025-09-27 22:12:57 | ERROR | src.utils.gemini_client:buscar_ofertas:47 | Error al parsear JSON de Gemini: Expecting value: line 1 column 1 (char 0)
+2025-09-27 22:12:57 | INFO | src.connectors.linkedin:buscar:50 | Gemini-LinkedIn devolvió 0 ofertas
+2025-09-27 22:12:57 | INFO | src.core.aggregator:recolectar:42 | Total de ofertas recolectadas antes de filtros: 50
+2025-09-27 22:12:57 | INFO | src.core.aggregator:recolectar:45 | Total de ofertas después de filtros y deduplicación: 47
+2025-09-27 22:13:01 | INFO | src.core.persistence:_guardar_sqlite:98 | Se guardaron 47 ofertas en SQLite
+2025-09-27 22:13:01 | INFO | src.core.persistence:_exportar_csv:126 | Se exportaron 47 ofertas a exports\ofertas_mantenimiento.csv
+2025-09-28 10:00:51 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-28 10:00:55 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50&start=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-28 10:00:55 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-28 10:01:03 | INFO | src.connectors.computrabajo:buscar:82 | Computrabajo devolvió 50 ofertas
+2025-09-28 10:01:03 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-28 10:01:05 | INFO | src.connectors.occ:buscar:87 | OCC devolvió 0 ofertas
+2025-09-28 10:01:05 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-28 10:01:07 | INFO | src.connectors.bumeran:buscar:67 | Bumeran devolvió 0 ofertas
+2025-09-28 10:01:07 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-28 10:01:12 | INFO | src.connectors.jobrapido:buscar:66 | Jobrapido devolvió 0 ofertas
+2025-09-28 10:01:12 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin
+2025-09-28 10:03:56 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-28 10:04:00 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50&start=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-28 10:04:00 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-28 10:04:07 | INFO | src.connectors.computrabajo:buscar:82 | Computrabajo devolvió 50 ofertas
+2025-09-28 10:04:07 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-28 10:04:10 | INFO | src.connectors.occ:buscar:96 | OCC devolvió 0 ofertas
+2025-09-28 10:04:10 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-28 10:04:13 | INFO | src.connectors.bumeran:buscar:67 | Bumeran devolvió 0 ofertas
+2025-09-28 10:04:13 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-28 10:04:18 | INFO | src.connectors.jobrapido:buscar:66 | Jobrapido devolvió 0 ofertas
+2025-09-28 10:04:18 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin
+2025-09-28 10:04:42 | ERROR | src.utils.gemini_client:buscar_ofertas:47 | Error al parsear JSON de Gemini: Expecting value: line 1 column 1 (char 0)
+2025-09-28 10:04:42 | INFO | src.connectors.linkedin:buscar:50 | Gemini-LinkedIn devolvió 0 ofertas
+2025-09-28 10:04:42 | INFO | src.core.aggregator:recolectar:42 | Total de ofertas recolectadas antes de filtros: 50
+2025-09-28 10:04:42 | INFO | src.core.aggregator:recolectar:45 | Total de ofertas después de filtros y deduplicación: 42
+2025-09-28 10:04:42 | INFO | src.core.persistence:_guardar_sqlite:98 | Se guardaron 42 ofertas en SQLite
+2025-09-28 10:04:42 | INFO | src.core.persistence:_exportar_csv:126 | Se exportaron 42 ofertas a exports\ofertas_mantenimiento.csv
+2025-09-28 10:06:02 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-28 10:06:06 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50&start=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-28 10:06:06 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-28 10:06:16 | INFO | src.connectors.computrabajo:buscar:82 | Computrabajo devolvió 50 ofertas
+2025-09-28 10:06:16 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-28 10:06:19 | INFO | src.connectors.occ:buscar:96 | OCC devolvió 0 ofertas
+2025-09-28 10:06:19 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-28 10:06:20 | INFO | src.connectors.bumeran:buscar:77 | Bumeran devolvió 0 ofertas
+2025-09-28 10:06:20 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-28 10:06:24 | INFO | src.connectors.jobrapido:buscar:76 | Jobrapido devolvió 0 ofertas
+2025-09-28 10:06:24 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin
+2025-09-28 10:06:53 | ERROR | src.utils.gemini_client:buscar_ofertas:47 | Error al parsear JSON de Gemini: Expecting value: line 1 column 1 (char 0)
+2025-09-28 10:06:53 | INFO | src.connectors.linkedin:buscar:50 | Gemini-LinkedIn devolvió 0 ofertas
+2025-09-28 10:06:53 | INFO | src.core.aggregator:recolectar:42 | Total de ofertas recolectadas antes de filtros: 50
+2025-09-28 10:06:53 | INFO | src.core.aggregator:recolectar:45 | Total de ofertas después de filtros y deduplicación: 42
+2025-09-28 10:06:53 | INFO | src.core.persistence:_guardar_sqlite:98 | Se guardaron 42 ofertas en SQLite
+2025-09-28 10:06:53 | INFO | src.core.persistence:_exportar_csv:126 | Se exportaron 42 ofertas a exports\ofertas_mantenimiento.csv
+2025-09-28 10:16:15 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-28 10:16:20 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50&start=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-28 10:16:20 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-28 10:16:35 | INFO | src.connectors.computrabajo:buscar:82 | Computrabajo devolvió 50 ofertas
+2025-09-28 10:16:35 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-28 10:16:37 | INFO | src.connectors.occ:buscar:96 | OCC devolvió 0 ofertas
+2025-09-28 10:16:37 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-28 10:16:38 | INFO | src.connectors.bumeran:buscar:77 | Bumeran devolvió 0 ofertas
+2025-09-28 10:16:38 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-28 10:16:42 | INFO | src.connectors.jobrapido:buscar:76 | Jobrapido devolvió 0 ofertas
+2025-09-28 10:16:42 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin
+2025-09-28 10:17:11 | ERROR | src.utils.gemini_client:buscar_ofertas:47 | Error al parsear JSON de Gemini: Expecting value: line 1 column 1 (char 0)
+2025-09-28 10:17:11 | INFO | src.connectors.linkedin:buscar:50 | Gemini-LinkedIn devolvió 0 ofertas
+2025-09-28 10:17:11 | INFO | src.core.aggregator:recolectar:42 | Total de ofertas recolectadas antes de filtros: 50
+2025-09-28 10:17:11 | INFO | src.core.aggregator:recolectar:45 | Total de ofertas después de filtros y deduplicación: 42
+2025-09-28 10:17:11 | INFO | src.core.persistence:_guardar_sqlite:98 | Se guardaron 42 ofertas en SQLite
+2025-09-28 10:17:11 | INFO | src.core.persistence:_exportar_csv:126 | Se exportaron 42 ofertas a exports\ofertas_mantenimiento.csv
+2025-09-28 10:33:09 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-28 10:33:13 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50&start=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-28 10:33:13 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-28 10:33:21 | INFO | src.connectors.computrabajo:buscar:82 | Computrabajo devolvió 50 ofertas
+2025-09-28 10:33:21 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-28 10:33:28 | INFO | src.connectors.occ:buscar:122 | OCC devolvió 50 ofertas
+2025-09-28 10:33:28 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-28 10:33:30 | INFO | src.connectors.bumeran:buscar:77 | Bumeran devolvió 0 ofertas
+2025-09-28 10:33:30 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-28 10:33:35 | INFO | src.connectors.jobrapido:buscar:76 | Jobrapido devolvió 0 ofertas
+2025-09-28 10:33:35 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin
+2025-09-28 10:34:03 | ERROR | src.utils.gemini_client:buscar_ofertas:47 | Error al parsear JSON de Gemini: Expecting value: line 1 column 1 (char 0)
+2025-09-28 10:34:03 | INFO | src.connectors.linkedin:buscar:50 | Gemini-LinkedIn devolvió 0 ofertas
+2025-09-28 10:34:03 | INFO | src.core.aggregator:recolectar:42 | Total de ofertas recolectadas antes de filtros: 100
+2025-09-28 10:34:03 | INFO | src.core.aggregator:recolectar:45 | Total de ofertas después de filtros y deduplicación: 45
+2025-09-28 10:34:03 | INFO | src.core.persistence:_guardar_sqlite:98 | Se guardaron 45 ofertas en SQLite
+2025-09-28 10:34:03 | INFO | src.core.persistence:_exportar_csv:126 | Se exportaron 45 ofertas a exports\ofertas_mantenimiento.csv
+2025-09-28 10:50:50 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-28 10:50:51 | WARNING | src.connectors.indeed:buscar:110 | Indeed RSS falló, continuaré con HTML: Client error '404 Not Found' for url 'https://mx.indeed.com/rss?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=7'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2025-09-28 10:50:55 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://mx.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=M%C3%A9xico&sort=date&fromage=3&limit=50&start=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-28 10:50:55 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-28 10:51:06 | INFO | src.connectors.computrabajo:buscar:82 | Computrabajo devolvió 50 ofertas
+2025-09-28 10:51:06 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-28 10:51:12 | INFO | src.connectors.occ:buscar:122 | OCC devolvió 50 ofertas
+2025-09-28 10:51:12 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-28 10:51:13 | INFO | src.connectors.bumeran:buscar:77 | Bumeran devolvió 0 ofertas
+2025-09-28 10:51:13 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-28 10:51:18 | INFO | src.connectors.jobrapido:buscar:76 | Jobrapido devolvió 0 ofertas
+2025-09-28 10:51:18 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin
+2025-09-28 10:51:45 | ERROR | src.utils.gemini_client:buscar_ofertas:47 | Error al parsear JSON de Gemini: Expecting value: line 1 column 1 (char 0)
+2025-09-28 10:51:45 | INFO | src.connectors.linkedin:buscar:50 | Gemini-LinkedIn devolvió 0 ofertas
+2025-09-28 10:51:45 | INFO | src.core.aggregator:recolectar:42 | Total de ofertas recolectadas antes de filtros: 100
+2025-09-28 10:51:45 | INFO | src.core.aggregator:recolectar:45 | Total de ofertas después de filtros y deduplicación: 45
+2025-09-28 10:51:45 | INFO | src.core.persistence:_guardar_sqlite:98 | Se guardaron 45 ofertas en SQLite
+2025-09-28 10:51:45 | INFO | src.core.persistence:_exportar_csv:126 | Se exportaron 45 ofertas a exports\ofertas_mantenimiento.csv
+2025-09-28 11:02:17 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-28 11:02:18 | WARNING | src.connectors.indeed:buscar:114 | Indeed RSS falló, continuaré con HTML: Client error '404 Not Found' for url 'https://www.indeed.com/rss?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=Mexico&sort=date&fromage=7&co=MX&hl=es'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2025-09-28 11:02:21 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://www.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=Mexico&sort=date&fromage=3&limit=50&start=0&co=MX&hl=es'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-28 11:02:21 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-28 11:02:28 | INFO | src.connectors.computrabajo:buscar:82 | Computrabajo devolvió 50 ofertas
+2025-09-28 11:02:28 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-28 11:02:38 | INFO | src.connectors.occ:buscar:122 | OCC devolvió 50 ofertas
+2025-09-28 11:02:38 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-28 11:02:41 | INFO | src.connectors.bumeran:buscar:77 | Bumeran devolvió 0 ofertas
+2025-09-28 11:02:41 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-28 11:02:44 | INFO | src.connectors.jobrapido:buscar:76 | Jobrapido devolvió 0 ofertas
+2025-09-28 11:02:44 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin
+2025-09-28 11:03:09 | ERROR | src.utils.gemini_client:buscar_ofertas:47 | Error al parsear JSON de Gemini: Expecting value: line 1 column 1 (char 0)
+2025-09-28 11:03:09 | INFO | src.connectors.linkedin:buscar:50 | Gemini-LinkedIn devolvió 0 ofertas
+2025-09-28 11:03:09 | INFO | src.core.aggregator:recolectar:42 | Total de ofertas recolectadas antes de filtros: 100
+2025-09-28 11:03:09 | INFO | src.core.aggregator:recolectar:45 | Total de ofertas después de filtros y deduplicación: 45
+2025-09-28 11:03:09 | INFO | src.core.persistence:_guardar_sqlite:98 | Se guardaron 45 ofertas en SQLite
+2025-09-28 11:03:10 | INFO | src.core.persistence:_exportar_csv:126 | Se exportaron 45 ofertas a exports\ofertas_mantenimiento.csv
+2025-09-28 11:06:49 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: indeed
+2025-09-28 11:06:51 | WARNING | src.connectors.indeed:buscar:114 | Indeed RSS falló, continuaré con HTML: Client error '404 Not Found' for url 'https://www.indeed.com/rss?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=Mexico&sort=date&fromage=7&co=MX&hl=es'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+2025-09-28 11:06:54 | ERROR | src.core.aggregator:recolectar:41 | Error al ejecutar conector indeed: Client error '403 Forbidden' for url 'https://www.indeed.com/jobs?q=mantenimiento%2Bfacilities%2Bmanager%2Bfacility%2Bmanager%2Bservicios%2Bgenerales%2Butilities%2Bmaintenance%2Bmanager&l=Mexico&sort=date&fromage=3&limit=50&start=0&co=MX&hl=es'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+2025-09-28 11:06:54 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: computrabajo
+2025-09-28 11:07:07 | INFO | src.connectors.computrabajo:buscar:82 | Computrabajo devolvió 50 ofertas
+2025-09-28 11:07:07 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: occ
+2025-09-28 11:07:15 | INFO | src.connectors.occ:buscar:122 | OCC devolvió 50 ofertas
+2025-09-28 11:07:15 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: bumeran
+2025-09-28 11:07:18 | INFO | src.connectors.bumeran:buscar:77 | Bumeran devolvió 0 ofertas
+2025-09-28 11:07:18 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: jobrapido
+2025-09-28 11:07:21 | INFO | src.connectors.jobrapido:buscar:76 | Jobrapido devolvió 0 ofertas
+2025-09-28 11:07:21 | INFO | src.core.aggregator:recolectar:37 | Consultando conector: linkedin

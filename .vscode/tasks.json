@@ -1,0 +1,13 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run OCC-only search",
+			"type": "shell",
+			"command": "python run.py buscar --no-enviar-correo",
+			"args": [],
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

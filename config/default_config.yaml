@@ -1,0 +1,37 @@
+# Configuración base para el buscador de ofertas de trabajo de mantenimiento en México
+palabras_clave_incluir:
+  - mantenimiento
+  - facilities manager
+  - facility manager
+  - servicios generales
+  - utilities
+  - maintenance
+  - manager
+palabras_clave_excluir: []
+ubicaciones:
+  - mexico
+modalidades:
+  - remoto
+  - hibrido
+  - presencial
+salario_minimo: 40000
+moneda: MXN
+frecuencia_diaria:
+  hora: 10
+  minuto: 0
+  timezone: America/Mexico_City
+plataformas_activas:
+  - indeed
+  - computrabajo
+  - occ
+  - bumeran
+  - jobrapido
+limite_por_fuente: 50
+notificaciones:
+  enviar_correo: true
+  plantilla: correo_basico.html
+persistencia:
+  usar_sqlite: true
+  ruta_sqlite: data/ofertas.db
+  exportar_csv: true
+  ruta_csv: exports/ofertas_mantenimiento.csv

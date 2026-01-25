@@ -1,0 +1,30 @@
+# Config de prueba rápida: solo Indeed
+palabras_clave_incluir:
+  - mantenimiento
+  - facilities manager
+  - facility manager
+  - servicios generales
+  - utilities
+  - maintenance
+  - manager
+palabras_clave_excluir: []
+ubicaciones:
+  - mexico
+modalidades: []
+salario_minimo: 0
+moneda: MXN
+frecuencia_diaria:
+  hora: 10
+  minuto: 0
+  timezone: America/Mexico_City
+plataformas_activas:
+  - indeed
+limite_por_fuente: 10
+notificaciones:
+  enviar_correo: false
+  plantilla: correo_basico.html
+persistencia:
+  usar_sqlite: false
+  ruta_sqlite: data/ofertas.db
+  exportar_csv: false
+  ruta_csv: exports/ofertas_mantenimiento.csv
