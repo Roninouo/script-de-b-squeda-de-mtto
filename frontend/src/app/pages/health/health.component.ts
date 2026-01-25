@@ -118,7 +118,7 @@ import { HealthService, HealthResponse, ConectorHealth } from '../../services/he
       <!-- Mensaje si no hay datos -->
       <div class="card empty-state" *ngIf="!loading() && !health()">
         <span class="material-icons">info</span>
-        <p>Haz clic en "Verificar Estado" para comprobar los conectores</p>
+        <p>Cargando estado de conectores...</p>
       </div>
     </div>
   `,
@@ -296,7 +296,8 @@ export class HealthComponent implements OnInit {
   constructor(private healthService: HealthService) {}
 
   ngOnInit(): void {
-    // Opcionalmente cargar al inicio
+    // Cargar estado automáticamente al iniciar
+    this.verificarHealth();
   }
 
   verificarHealth(): void {

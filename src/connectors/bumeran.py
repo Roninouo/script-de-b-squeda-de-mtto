@@ -1,13 +1,16 @@
 """Conector para Bumeran México usando Playwright.
 
+Conector de prioridad media - requiere navegador headless.
+
 Bumeran es una SPA (Single Page Application) con React que requiere
 renderizado JavaScript para extraer las ofertas de trabajo.
 """
 from __future__ import annotations
 
 import re
+from datetime import datetime, timedelta, UTC
 from pathlib import Path
-from typing import Iterable, List
+from typing import Iterable, List, Optional
 
 from bs4 import BeautifulSoup
 
@@ -24,6 +27,7 @@ class Connector(BrowserConnector):
 
     nombre = "bumeran"
     BASE_URL = "https://www.bumeran.com.mx/empleos-busqueda-{keyword}.html"
+    PRIORIDAD = 4  # Prioridad media-baja - requiere browser
     # Selectores CSS actualizados para la SPA de Bumeran
     SELECTOR_CARDS = '[class*="CardAviso"], [class*="aviso"], [data-qa="aviso"]'
     SELECTOR_TITULO = 'h2 a, [class*="Title"] a, [data-qa="aviso-titulo"]'
@@ -31,8 +35,33 @@ class Connector(BrowserConnector):
     SELECTOR_UBICACION = '[class*="Ubicacion"], [class*="location"], [data-qa="aviso-ubicacion"]'
     SELECTOR_SALARIO = '[class*="Salario"], [class*="salary"], [data-qa="aviso-salario"]'
     SELECTOR_RESUMEN = '[class*="Resumen"], [class*="description"]'
+    SELECTOR_FECHA = '[class*="Fecha"], [class*="date"], [class*="tiempo"], [data-qa="aviso-fecha"]'
     # Tiempo de espera para que cargue el contenido dinámico (ms)
     WAIT_TIMEOUT = 15000
+
+    def _parsear_fecha_texto(self, texto: str) -> Optional[datetime]:
+        """Convierte texto de fecha relativa a datetime."""
+        if not texto:
+            return None
+        texto_lower = texto.lower().strip()
+        
+        if any(x in texto_lower for x in ["hoy", "today", "nueva", "reciente"]):
+            return datetime.now(UTC)
+        if any(x in texto_lower for x in ["ayer", "yesterday"]):
+            return datetime.now(UTC) - timedelta(days=1)
+        
+        # Hace X días/horas
+        match = re.search(r"hace\s+(\d+)\s*(día|dias|días|hora|horas|semana|semanas)", texto_lower)
+        if match:
+            cantidad = int(match.group(1))
+            unidad = match.group(2)
+            if "hora" in unidad:
+                return datetime.now(UTC) - timedelta(hours=cantidad)
+            elif "semana" in unidad:
+                return datetime.now(UTC) - timedelta(weeks=cantidad)
+            return datetime.now(UTC) - timedelta(days=cantidad)
+        
+        return None
 
     def buscar(self, config: Config) -> Iterable[JobOffer]:
         """Busca ofertas en Bumeran usando Playwright para renderizar la SPA."""
@@ -124,6 +153,18 @@ class Connector(BrowserConnector):
         resumen_el = card.select_one(self.SELECTOR_RESUMEN)
         resumen = self._limpiar_texto(resumen_el.text if resumen_el else "")
 
+        # Fecha de publicación
+        fecha_publicacion = None
+        fecha_el = card.select_one(self.SELECTOR_FECHA)
+        if fecha_el:
+            fecha_publicacion = self._parsear_fecha_texto(fecha_el.text)
+        if not fecha_publicacion:
+            # Buscar en texto general
+            card_text = card.get_text(" ", strip=True)
+            fecha_publicacion = self._parsear_fecha_texto(card_text)
+        if not fecha_publicacion:
+            fecha_publicacion = datetime.now(UTC)
+
         return JobOffer(
             titulo=titulo,
             empresa=empresa,
@@ -136,7 +177,7 @@ class Connector(BrowserConnector):
             salario_min=salario_min,
             salario_max=salario_max,
             moneda=moneda,
-            fecha_publicacion=None,
+            fecha_publicacion=fecha_publicacion,
             descripcion_resumen=resumen,
             raw={},
         )

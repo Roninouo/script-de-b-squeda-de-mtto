@@ -108,7 +108,8 @@ import { OfertasService, Oferta, FiltrosOfertas } from '../../services/ofertas.s
               <th>Ubicación</th>
               <th>Salario</th>
               <th>Fuente</th>
-              <th>Fecha</th>
+              <th>Publicado</th>
+              <th>Capturado</th>
               <th>Acción</th>
             </tr>
           </thead>
@@ -132,7 +133,17 @@ import { OfertasService, Oferta, FiltrosOfertas } from '../../services/ofertas.s
                   {{ oferta.fuente }}
                 </span>
               </td>
-              <td>{{ formatDate(oferta.scraped_at) }}</td>
+              <td>
+                <span *ngIf="oferta.fecha_publicacion" [title]="oferta.fecha_publicacion">
+                  {{ formatDateRelative(oferta.fecha_publicacion) }}
+                </span>
+                <span *ngIf="!oferta.fecha_publicacion" class="text-muted">-</span>
+              </td>
+              <td>
+                <span class="text-muted" [title]="oferta.scraped_at">
+                  {{ formatDate(oferta.scraped_at) }}
+                </span>
+              </td>
               <td>
                 <a 
                   [href]="oferta.url" 
@@ -145,7 +156,7 @@ import { OfertasService, Oferta, FiltrosOfertas } from '../../services/ofertas.s
               </td>
             </tr>
             <tr *ngIf="ofertas().length === 0">
-              <td colspan="7" class="empty-state">
+              <td colspan="8" class="empty-state">
                 <span class="material-icons">inbox</span>
                 <p>No se encontraron ofertas</p>
               </td>
@@ -448,6 +459,25 @@ export class OfertasComponent implements OnInit {
       day: '2-digit',
       month: 'short',
       year: 'numeric',
+    });
+  }
+
+  formatDateRelative(dateStr: string): string {
+    if (!dateStr) return '-';
+    const date = new Date(dateStr);
+    const now = new Date();
+    const diffMs = now.getTime() - date.getTime();
+    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    
+    if (diffDays === 0) return 'Hoy';
+    if (diffDays === 1) return 'Ayer';
+    if (diffDays < 7) return `Hace ${diffDays} días`;
+    if (diffDays < 14) return 'Hace 1 semana';
+    if (diffDays < 30) return `Hace ${Math.floor(diffDays / 7)} semanas`;
+    
+    return date.toLocaleDateString('es-MX', {
+      day: '2-digit',
+      month: 'short',
     });
   }
 }

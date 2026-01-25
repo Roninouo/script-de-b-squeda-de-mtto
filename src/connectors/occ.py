@@ -1,10 +1,13 @@
-"""Conector para OCC Mundial."""
+"""Conector para OCC Mundial.
+
+Conector estable y prioritario - buena fuente de ofertas en México.
+"""
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 import re
 from pathlib import Path
-from typing import Iterable, List
+from typing import Iterable, List, Optional
 
 from bs4 import BeautifulSoup
 
@@ -19,6 +22,45 @@ logger = get_logger(__name__)
 class Connector(BaseConnector):
     nombre = "occ"
     BASE_URL = "https://www.occ.com.mx/empleos/"
+    PRIORIDAD = 2  # Alta prioridad - conector estable
+
+    def _parsear_fecha_texto(self, texto: str) -> Optional[datetime]:
+        """Convierte texto de fecha relativa a datetime."""
+        if not texto:
+            return None
+        texto_lower = texto.lower().strip()
+        
+        # Patrones comunes
+        if any(x in texto_lower for x in ["hoy", "today", "reciente", "nueva"]):
+            return datetime.now(UTC)
+        if any(x in texto_lower for x in ["ayer", "yesterday"]):
+            return datetime.now(UTC) - timedelta(days=1)
+        
+        # Hace X días/semanas
+        match = re.search(r"hace\s+(\d+)\s*(día|dias|días|semana|semanas|hora|horas)", texto_lower)
+        if match:
+            cantidad = int(match.group(1))
+            unidad = match.group(2)
+            if "hora" in unidad:
+                return datetime.now(UTC) - timedelta(hours=cantidad)
+            elif "día" in unidad or "dia" in unidad:
+                return datetime.now(UTC) - timedelta(days=cantidad)
+            elif "semana" in unidad:
+                return datetime.now(UTC) - timedelta(weeks=cantidad)
+        
+        # Patrón en inglés "X days ago"
+        match = re.search(r"(\d+)\s*(day|days|week|weeks|hour|hours)\s*ago", texto_lower)
+        if match:
+            cantidad = int(match.group(1))
+            unidad = match.group(2)
+            if "hour" in unidad:
+                return datetime.now(UTC) - timedelta(hours=cantidad)
+            elif "day" in unidad:
+                return datetime.now(UTC) - timedelta(days=cantidad)
+            elif "week" in unidad:
+                return datetime.now(UTC) - timedelta(weeks=cantidad)
+        
+        return None
 
     def buscar(self, config: Config) -> Iterable[JobOffer]:
         ofertas: List[JobOffer] = []
@@ -30,7 +72,11 @@ class Connector(BaseConnector):
                 "q": keyword,
                 "page": page,
             }
-            respuesta = self._get(self.BASE_URL, params=params)
+            try:
+                respuesta = self._get(self.BASE_URL, params=params)
+            except Exception as e:
+                logger.warning(f"OCC página {page} falló: {e}")
+                break
             soup = BeautifulSoup(respuesta.text, "lxml")
             # Guardar snapshot del HTML de la primera página para depuración de selectores
             if page == 1:
@@ -45,6 +91,7 @@ class Connector(BaseConnector):
             # un contenedor con clase .line-clamp-title. La ubicación aparece en .no-alter-loc-text p.
             cards = soup.select('[data-offers-grid-offer-item-container]')
             if not cards:
+                logger.debug(f"OCC: no hay más resultados en página {page}")
                 break
             for card in cards:
                 if len(ofertas) >= config.limite_por_fuente:
@@ -94,8 +141,27 @@ class Connector(BaseConnector):
                         if len(nums) > 1:
                             salario_max = nums[1]
 
-                # Fecha de publicación (aprox): si existe el bloque de fecha, marcamos como reciente
-                fecha_publicacion = datetime.now(UTC)
+                # Fecha de publicación - buscar en varios elementos
+                fecha_publicacion = None
+                fecha_selectors = [
+                    "span[class*='date']", "span[class*='tiempo']", "span[class*='published']",
+                    "div[class*='date']", "p[class*='date']", "small"
+                ]
+                for sel in fecha_selectors:
+                    fecha_el = card.select_one(sel)
+                    if fecha_el:
+                        fecha_publicacion = self._parsear_fecha_texto(fecha_el.text)
+                        if fecha_publicacion:
+                            break
+                
+                # Si no encontramos fecha específica, buscar en texto general
+                if not fecha_publicacion:
+                    card_text = card.get_text(" ", strip=True)
+                    fecha_publicacion = self._parsear_fecha_texto(card_text)
+                
+                # Ofertas visibles son generalmente recientes
+                if not fecha_publicacion:
+                    fecha_publicacion = datetime.now(UTC)
 
                 # Construir URL de detalle basada en el id (ruta SEO sin slug también funciona)
                 url_oferta = ""

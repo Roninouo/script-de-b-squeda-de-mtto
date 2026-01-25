@@ -1,9 +1,12 @@
-"""Conector para el portal de empleo del gobierno de México (empleo.gob.mx)."""
+"""Conector para el portal de empleo del gobierno de México (empleo.gob.mx).
+
+PRIORIDAD BAJA - Requiere navegador headless y puede ser lento.
+"""
 from __future__ import annotations
 
 import re
 import time
-from datetime import datetime, UTC
+from datetime import datetime, timedelta, UTC
 from typing import Iterable, Optional
 from urllib.parse import urlencode
 
@@ -22,6 +25,7 @@ class Connector(BrowserConnector):
 
     nombre: str = "empleo_gob_mx"
     BASE_URL = "https://www.empleo.gob.mx/PortalDigital"
+    PRIORIDAD = 6  # Prioridad baja - requiere browser y es lento
     
     def __init__(self) -> None:
         super().__init__()

@@ -1,5 +1,8 @@
 """Conector para Indeed México.
 
+PRIORIDAD BAJA - Indeed tiene protección anti-bot agresiva.
+Se recomienda usar como fuente secundaria.
+
 Estrategia anti-bloqueos:
 - Primero intentamos consumir el feed RSS, que suele estar menos protegido.
 - Si el RSS no devuelve resultados, hacemos fallback a HTML con headers más
@@ -8,10 +11,11 @@ Estrategia anti-bloqueos:
 """
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 import re
 from xml.etree import ElementTree as ET
-from typing import Iterable, List
+from typing import Iterable, List, Optional
+from email.utils import parsedate_to_datetime
 
 from bs4 import BeautifulSoup
 
@@ -25,9 +29,49 @@ logger = get_logger(__name__)
 
 class Connector(BaseConnector):
     nombre = "indeed"
+    PRIORIDAD = 5  # Prioridad baja - protección anti-bot agresiva
     # Usamos el dominio global para reducir 404/403 y forzamos país/idioma por params
     BASE_URL = "https://www.indeed.com/jobs"
     RSS_URL = "https://www.indeed.com/rss"
+
+    def _parsear_fecha_rss(self, pub_date: str) -> Optional[datetime]:
+        """Parsea fecha del formato RSS a datetime."""
+        if not pub_date:
+            return None
+        try:
+            # Formato RFC 2822 típico de RSS
+            return parsedate_to_datetime(pub_date).replace(tzinfo=UTC)
+        except Exception:
+            pass
+        return None
+
+    def _parsear_fecha_html(self, texto: str) -> Optional[datetime]:
+        """Parsea fecha de texto HTML relativo."""
+        if not texto:
+            return None
+        texto_lower = texto.lower().strip()
+        
+        if any(x in texto_lower for x in ["hoy", "today", "just posted", "justo", "recién"]):
+            return datetime.now(UTC)
+        if any(x in texto_lower for x in ["ayer", "yesterday"]):
+            return datetime.now(UTC) - timedelta(days=1)
+        
+        # Hace X días
+        match = re.search(r"hace\\s+(\\d+)\\s*(día|dias|días)", texto_lower)
+        if match:
+            return datetime.now(UTC) - timedelta(days=int(match.group(1)))
+        
+        # X days ago / Posted X days ago
+        match = re.search(r"(\\d+)\\+?\\s*days?\\s*ago", texto_lower)
+        if match:
+            return datetime.now(UTC) - timedelta(days=int(match.group(1)))
+        
+        # Active X days ago
+        match = re.search(r"active\\s+(\\d+)\\s*days?", texto_lower)
+        if match:
+            return datetime.now(UTC) - timedelta(days=int(match.group(1)))
+        
+        return None
 
     def buscar(self, config: Config) -> Iterable[JobOffer]:
         query = "+".join(keyword.replace(" ", "+") for keyword in config.palabras_clave_incluir) or "mantenimiento"
@@ -83,11 +127,9 @@ class Connector(BaseConnector):
                         salario_min = None
                 fecha_publicacion = None
                 if pub_date:
-                    try:
-                        # Fallback: usar ahora si el parse falla
-                        fecha_publicacion = datetime.now(UTC)
-                    except Exception:  # pragma: no cover
-                        fecha_publicacion = datetime.now(UTC)
+                    fecha_publicacion = self._parsear_fecha_rss(pub_date)
+                if not fecha_publicacion:
+                    fecha_publicacion = datetime.now(UTC)
 
                 ofertas.append(
                     JobOffer(
@@ -175,9 +217,9 @@ class Connector(BaseConnector):
 
                 fecha_publicacion = None
                 if fecha_el:
-                    fecha_text = fecha_el.text.lower()
-                    if any(x in fecha_text for x in ["hoy", "justo", "today", "just posted"]):
-                        fecha_publicacion = datetime.now(UTC)
+                    fecha_publicacion = self._parsear_fecha_html(fecha_el.text)
+                if not fecha_publicacion:
+                    fecha_publicacion = datetime.now(UTC)
 
                 ofertas.append(
                     JobOffer(
