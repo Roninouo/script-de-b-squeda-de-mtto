@@ -70,10 +70,11 @@ Alternativamente, usar Basic Auth con cualquier usuario y el PIN como contraseñ
     
     # Servir frontend Angular compilado (en producción)
     frontend_dist = Path("frontend/dist/buscador-ofertas/browser")
-    if frontend_dist.exists():
+    assets_dir = frontend_dist / "assets"
+    if frontend_dist.exists() and assets_dir.exists():
         app.mount(
             "/assets",
-            StaticFiles(directory=frontend_dist / "assets"),
+            StaticFiles(directory=assets_dir),
             name="assets",
         )
         

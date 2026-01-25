@@ -213,6 +213,65 @@ def reparsear_cmd(
     console.print("cuando los selectores de una fuente cambien.")
 
 
+@app.command("dev")
+def dev_cmd(
+    all_services: bool = typer.Option(False, "--all", "-a", help="Inicia todos los servicios (API + Dashboard + Frontend)"),
+    api: bool = typer.Option(False, "--api", help="Inicia el servidor API FastAPI"),
+    dashboard: bool = typer.Option(False, "--dashboard", "-d", help="Inicia el dashboard Streamlit"),
+    frontend: bool = typer.Option(False, "--frontend", "-f", help="Inicia el frontend Angular"),
+    no_api: bool = typer.Option(False, "--no-api", help="Excluye API cuando se usa --all"),
+    no_dashboard: bool = typer.Option(False, "--no-dashboard", help="Excluye Dashboard cuando se usa --all"),
+    no_frontend: bool = typer.Option(False, "--no-frontend", help="Excluye Frontend cuando se usa --all"),
+) -> None:
+    """
+    Inicia el entorno de desarrollo con múltiples servicios.
+    
+    Ejemplos:
+        python run.py dev --all              # Todos los servicios
+        python run.py dev --api --dashboard  # Solo API y Dashboard
+        python run.py dev --all --no-frontend  # Todo excepto frontend
+    """
+    from .launcher import launch_dev_server
+    
+    # Determinar qué servicios iniciar
+    if all_services:
+        start_api = not no_api
+        start_dashboard = not no_dashboard
+        start_frontend = not no_frontend
+    else:
+        # Si no se especificó ninguno, mostrar ayuda
+        if not (api or dashboard or frontend):
+            console.print("[yellow]Especifica qué servicios iniciar:[/yellow]")
+            console.print("  --all, -a      Todos los servicios")
+            console.print("  --api          Solo API FastAPI (puerto 8000)")
+            console.print("  --dashboard, -d  Solo Dashboard Streamlit (puerto 8501)")
+            console.print("  --frontend, -f   Solo Frontend Angular (puerto 4200)")
+            console.print("\n[cyan]Ejemplo: python run.py dev --all[/cyan]")
+            raise typer.Exit(0)
+        
+        start_api = api
+        start_dashboard = dashboard
+        start_frontend = frontend
+    
+    # Mostrar configuración
+    services = []
+    if start_api:
+        services.append("API")
+    if start_dashboard:
+        services.append("Dashboard")
+    if start_frontend:
+        services.append("Frontend")
+    
+    console.print(f"\n[bold cyan]🔧 Modo desarrollo - Servicios: {', '.join(services)}[/bold cyan]\n")
+    
+    # Lanzar servicios
+    launch_dev_server(
+        project_root=Path.cwd(),
+        api=start_api,
+        dashboard=start_dashboard,
+        frontend=start_frontend,
+    )
+
 
 if __name__ == "__main__":
     app()
