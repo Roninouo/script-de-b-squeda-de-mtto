@@ -12,7 +12,7 @@ loguru==0.7.2
 rapidfuzz==3.10.0
 google-generativeai==0.5.4
 pytz==2024.1
-pytest==8.3.2
+pytest==9.0.2
 PyYAML==6.0.2
 # Playwright para scraping de SPAs (Bumeran)
 # Requiere ejecutar: playwright install chromium
