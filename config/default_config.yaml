@@ -49,4 +49,5 @@ persistencia:
 api:
   host: 127.0.0.1
   puerto: 8000
-  pin: "1234"  # Cambiar en producción o usar variable APP_PIN
+  # El PIN se configura via variable de entorno APP_PIN (ver .env.example.template)
+  # pin: "CONFIGURAR_VIA_ENV"  # No exponer PINs en archivos de configuración

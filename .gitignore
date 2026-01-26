@@ -1,13 +1,86 @@
-*.env
+# ========================
+# Archivos de entorno y secretos
+# ========================
 .env
+.env.*
+*.env
+!.env.example.template
 
-./venv
-venv/
-.venv/
-
+# ========================
+# Python
+# ========================
 __pycache__/
-*.pyc
-.pyc
-.cpython-312.pyc
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
 
+# Entornos virtuales
+.venv/
+venv/
+ENV/
+env/
+.python-version
+
+# ========================
+# Datos locales y logs
+# ========================
+data/
+logs/
+exports/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# ========================
+# Node.js / Angular
+# ========================
 node_modules/
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/
+.npm
+.eslintcache
+
+# ========================
+# IDE y editores
+# ========================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# ========================
+# OS específicos
+# ========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ========================
+# Archivos temporales
+# ========================
+*.tmp
+*.temp
+*.bak
+*.cache
